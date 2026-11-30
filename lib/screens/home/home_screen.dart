@@ -9,6 +9,7 @@ import '../../widgets/product_card.dart';
 import '../../widgets/loading_widget.dart';
 import '../../widgets/empty_state.dart';
 import '../products/product_list_screen.dart';
+import '../orders/orders_screen.dart';
 import '../profile/profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -44,6 +45,7 @@ class _HomeScreenState extends State<HomeScreen> {
         canManage: auth.isAdmin,
       ),
       const ProductListScreen(embedded: true),
+      const OrdersScreen(embedded: true),
       const ProfileScreen(embedded: true),
     ];
 
@@ -62,6 +64,11 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icon(Icons.shopping_bag_outlined),
             selectedIcon: Icon(Icons.shopping_bag_rounded),
             label: 'Produk',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.receipt_long_outlined),
+            selectedIcon: Icon(Icons.receipt_long_rounded),
+            label: 'Pesanan',
           ),
           NavigationDestination(
             icon: Icon(Icons.person_outline_rounded),

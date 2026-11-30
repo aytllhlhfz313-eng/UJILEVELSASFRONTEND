@@ -34,7 +34,14 @@ Login via `/api/auth/login`, token disimpan di Flutter Secure Storage, dikirim v
 Role diperoleh dari backend, register hanya user.
 
 ## Halaman
-Splash, Login, Register, Home (dashboard), Produk (list/detail/form), Kategori (list/form), Profil.
+Splash, Login, Register (pilih role admin/user), Home (dashboard), Produk (list/detail/form),
+Keranjang, Checkout, Pesanan (list/detail), Profil.
+
+## Checkout
+User menambah produk ke keranjang dari halaman detail produk, lalu checkout dengan
+pembayaran tunai (bayar di tempat). Stok berkurang otomatis di backend dalam satu
+transaksi. Admin melihat semua pesanan dan bisa menandai selesai atau membatalkan;
+pembatalan mengembalikan stok.
 
 ## Integrasi API
 Endpoint sesuai backend Contre Store (auth, categories, products, upload). Upload multipart field `image`.

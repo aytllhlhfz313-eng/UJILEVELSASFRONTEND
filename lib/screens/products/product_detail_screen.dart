@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import '../../providers/product_provider.dart';
 import '../../providers/auth_provider.dart';
+import '../../providers/cart_provider.dart';
+import '../../models/product_model.dart';
 import '../../app/routes.dart';
 import '../../app/theme.dart';
 
@@ -60,6 +62,51 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           ),
         );
       }
+    }
+  }
+
+  Future<void> _addToCart(ProductModel product) async {
+    if (product.stock <= 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Stok produk habis')),
+      );
+      return;
+    }
+    final cart = context.read<CartProvider>();
+    final ok = cart.add(product);
+    if (!mounted) return;
+    if (!ok) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Jumlah di keranjang sudah mencapai stok tersedia'),
+          backgroundColor: AppTheme.warning,
+        ),
+      );
+      return;
+    }
+
+    final masukKeranjang = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Ditambahkan ke keranjang'),
+        content: Text(
+          '${product.name} sudah masuk keranjang (${cart.quantityOf(product.id)} buah). '
+          'Lanjut belanja atau buka keranjang?',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Lanjut belanja'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Buka keranjang'),
+          ),
+        ],
+      ),
+    );
+    if (masukKeranjang == true && mounted) {
+      Navigator.pushNamed(context, AppRoutes.cart);
     }
   }
 
@@ -235,6 +282,17 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   _infoRow(Icons.calendar_today_outlined, 'Dibuat', p.createdAt!),
                 ],
               ],
+            ),
+          ),
+          const SizedBox(height: 24),
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton.icon(
+              onPressed: p.stock <= 0 ? null : () => _addToCart(p),
+              icon: const Icon(Icons.add_shopping_cart_rounded, size: 20),
+              label: Text(
+                p.stock <= 0 ? 'Stok Habis' : 'Tambah ke Keranjang',
+              ),
             ),
           ),
           if (isAdmin) ...[

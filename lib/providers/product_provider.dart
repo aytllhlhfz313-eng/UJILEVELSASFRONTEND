@@ -52,6 +52,16 @@ class ProductProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Ambil stok terbaru dari server tanpa mengganti seluruh daftar produk.
+  /// Mengembalikan null bila permintaan gagal.
+  Future<int?> fetchStock(int id) async {
+    try {
+      return await _service.fetchStock(id);
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<bool> create({
     required String name,
     required int categoryId,

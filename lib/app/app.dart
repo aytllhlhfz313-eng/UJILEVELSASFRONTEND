@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
 import '../providers/product_provider.dart';
 import '../providers/category_provider.dart';
+import '../providers/cart_provider.dart';
+import '../providers/order_provider.dart';
 import 'theme.dart';
 import 'routes.dart';
 import '../screens/splash/splash_screen.dart';
@@ -15,6 +17,10 @@ import '../screens/products/product_form_screen.dart';
 import '../screens/categories/category_list_screen.dart';
 import '../screens/categories/category_form_screen.dart';
 import '../screens/profile/profile_screen.dart';
+import '../screens/cart/cart_screen.dart';
+import '../screens/cart/checkout_screen.dart';
+import '../screens/orders/orders_screen.dart';
+import '../screens/orders/order_detail_screen.dart';
 
 class ContreStoreApp extends StatelessWidget {
   const ContreStoreApp({super.key});
@@ -26,6 +32,8 @@ class ContreStoreApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => AuthProvider()),
         ChangeNotifierProvider(create: (_) => ProductProvider()),
         ChangeNotifierProvider(create: (_) => CategoryProvider()),
+        ChangeNotifierProvider(create: (_) => CartProvider()),
+        ChangeNotifierProvider(create: (_) => OrderProvider()),
       ],
       child: MaterialApp(
         title: 'Contre Store',
@@ -43,6 +51,10 @@ class ContreStoreApp extends StatelessWidget {
           AppRoutes.categories: (_) => const CategoryListScreen(),
           AppRoutes.categoryForm: (_) => const CategoryFormScreen(),
           AppRoutes.profile: (_) => const ProfileScreen(),
+          AppRoutes.cart: (_) => const CartScreen(),
+          AppRoutes.checkout: (_) => const CheckoutScreen(),
+          AppRoutes.orders: (_) => const OrdersScreen(),
+          AppRoutes.orderDetail: (_) => const OrderDetailScreen(),
         },
       ),
     );

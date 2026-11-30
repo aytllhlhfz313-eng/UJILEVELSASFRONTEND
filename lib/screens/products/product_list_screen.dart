@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../providers/product_provider.dart';
 import '../../providers/auth_provider.dart';
+import '../../providers/cart_provider.dart';
 import '../../models/product_model.dart';
 import '../../app/routes.dart';
 import '../../app/theme.dart';
@@ -127,6 +128,17 @@ class _ProductListScreenState extends State<ProductListScreen> {
       appBar: AppBar(
         title: const Text('Produk'),
         actions: [
+          Consumer<CartProvider>(
+            builder: (context, cart, _) => IconButton(
+              tooltip: 'Keranjang',
+              icon: Badge(
+                isLabelVisible: cart.itemCount > 0,
+                label: Text('${cart.itemCount}'),
+                child: const Icon(Icons.shopping_cart_outlined),
+              ),
+              onPressed: () => Navigator.pushNamed(context, AppRoutes.cart),
+            ),
+          ),
           if (canManage)
             Padding(
               padding: const EdgeInsets.only(right: 8),

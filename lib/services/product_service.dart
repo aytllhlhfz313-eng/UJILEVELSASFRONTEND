@@ -30,6 +30,19 @@ class ProductService {
     }
   }
 
+  /// Ambil sisa stok setelah checkout. Endpoint ini dikunci login saja.
+  Future<int> fetchStock(int id) async {
+    try {
+      final res = await _dio.get(ApiConstants.productStock(id));
+      final data = res.data as Map<String, dynamic>;
+      return data['stock'] is int
+          ? data['stock'] as int
+          : int.tryParse('${data['stock']}') ?? 0;
+    } on DioException catch (e) {
+      throw ApiClient.handleError(e);
+    }
+  }
+
   Future<ProductModel> create({
     required String name,
     required int categoryId,

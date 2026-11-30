@@ -27,6 +27,10 @@ class ApiConstants {
 
   // Products
   static const String products = '$apiPrefix/products';
+  static String productStock(int id) => '$apiPrefix/products/$id/stock';
+
+  // Orders / checkout
+  static const String orders = '$apiPrefix/orders';
 
   // Upload
   static const String upload = '$apiPrefix/upload';

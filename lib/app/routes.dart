@@ -10,4 +10,8 @@ class AppRoutes {
   static const categories = '/categories';
   static const categoryForm = '/category-form';
   static const profile = '/profile';
+  static const cart = '/cart';
+  static const checkout = '/checkout';
+  static const orders = '/orders';
+  static const orderDetail = '/order-detail';
 }
