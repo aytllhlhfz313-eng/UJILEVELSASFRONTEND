@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 /// Design system aplikasi: warna, tipografi, radius, dan tema komponen.
+///
+/// Gaya: modern minimal — indigo brand + amber accent, kartu bersih, tipografi
+/// Rubik (heading) + Nunito Sans (body) untuk ritel e-commerce.
 class AppTheme {
   AppTheme._();
 
@@ -32,11 +36,66 @@ class AppTheme {
     offset: Offset(0, 8),
   );
 
+  static const BoxShadow shadowSm = BoxShadow(
+    color: Color(0x0F111827),
+    blurRadius: 12,
+    offset: Offset(0, 4),
+  );
+
   static const LinearGradient brandGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
     colors: [primary, primaryDark],
   );
+
+  static TextTheme _textTheme() {
+    return TextTheme(
+      displaySmall: GoogleFonts.rubik(
+        fontSize: 30,
+        fontWeight: FontWeight.w700,
+        color: textPrimary,
+        height: 1.15,
+      ),
+      headlineSmall: GoogleFonts.rubik(
+        fontSize: 22,
+        fontWeight: FontWeight.w700,
+        color: textPrimary,
+        height: 1.2,
+      ),
+      titleLarge: GoogleFonts.rubik(
+        fontSize: 18,
+        fontWeight: FontWeight.w700,
+        color: textPrimary,
+        height: 1.25,
+      ),
+      titleMedium: GoogleFonts.rubik(
+        fontSize: 15,
+        fontWeight: FontWeight.w600,
+        color: textPrimary,
+        height: 1.3,
+      ),
+      bodyLarge: GoogleFonts.nunitoSans(
+        fontSize: 15,
+        height: 1.55,
+        color: textPrimary,
+      ),
+      bodyMedium: GoogleFonts.nunitoSans(
+        fontSize: 14,
+        height: 1.55,
+        color: textPrimary,
+      ),
+      bodySmall: GoogleFonts.nunitoSans(
+        fontSize: 12.5,
+        height: 1.45,
+        color: textSecondary,
+      ),
+      labelLarge: GoogleFonts.rubik(
+        fontSize: 15,
+        fontWeight: FontWeight.w600,
+        color: textPrimary,
+      ),
+    );
+  }
 
   static ThemeData light() {
     final scheme = ColorScheme.fromSeed(
@@ -54,29 +113,7 @@ class AppTheme {
       useMaterial3: true,
       colorScheme: scheme,
       scaffoldBackgroundColor: background,
-      textTheme: const TextTheme(
-        headlineSmall: TextStyle(
-          fontSize: 22,
-          fontWeight: FontWeight.w700,
-          color: textPrimary,
-          height: 1.2,
-        ),
-        titleLarge: TextStyle(
-          fontSize: 18,
-          fontWeight: FontWeight.w700,
-          color: textPrimary,
-          height: 1.25,
-        ),
-        titleMedium: TextStyle(
-          fontSize: 15,
-          fontWeight: FontWeight.w600,
-          color: textPrimary,
-        ),
-        bodyLarge: TextStyle(fontSize: 15, height: 1.5, color: textPrimary),
-        bodyMedium: TextStyle(fontSize: 14, height: 1.5, color: textPrimary),
-        bodySmall: TextStyle(fontSize: 12.5, color: textSecondary),
-        labelLarge: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
-      ),
+      textTheme: _textTheme(),
       appBarTheme: const AppBarTheme(
         backgroundColor: background,
         foregroundColor: textPrimary,
@@ -88,6 +125,7 @@ class AppTheme {
           fontSize: 19,
           fontWeight: FontWeight.w700,
           color: textPrimary,
+          fontFamily: 'Rubik',
         ),
       ),
       cardTheme: CardThemeData(
@@ -103,8 +141,8 @@ class AppTheme {
         filled: true,
         fillColor: surface,
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-        hintStyle: const TextStyle(color: textSecondary, fontSize: 14),
-        labelStyle: const TextStyle(color: textSecondary, fontSize: 14),
+        hintStyle: GoogleFonts.nunitoSans(color: textSecondary, fontSize: 14),
+        labelStyle: GoogleFonts.nunitoSans(color: textSecondary, fontSize: 14),
         floatingLabelStyle: const TextStyle(
           color: primary,
           fontWeight: FontWeight.w600,
@@ -144,7 +182,7 @@ class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
-          textStyle: const TextStyle(
+          textStyle: GoogleFonts.rubik(
             fontSize: 15,
             fontWeight: FontWeight.w600,
           ),
@@ -159,7 +197,7 @@ class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
-          textStyle: const TextStyle(
+          textStyle: GoogleFonts.rubik(
             fontSize: 15,
             fontWeight: FontWeight.w600,
           ),
@@ -168,14 +206,14 @@ class AppTheme {
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: primary,
-          textStyle: const TextStyle(fontWeight: FontWeight.w600),
+          textStyle: GoogleFonts.rubik(fontWeight: FontWeight.w600),
         ),
       ),
       iconTheme: const IconThemeData(color: textSecondary, size: 22),
       chipTheme: ChipThemeData(
         backgroundColor: background,
         side: const BorderSide(color: border),
-        labelStyle: const TextStyle(
+        labelStyle: GoogleFonts.nunitoSans(
           color: textSecondary,
           fontSize: 12,
           fontWeight: FontWeight.w600,
@@ -202,8 +240,9 @@ class AppTheme {
         selectedLabelStyle: TextStyle(
           fontSize: 12,
           fontWeight: FontWeight.w600,
+          fontFamily: 'Rubik',
         ),
-        unselectedLabelStyle: TextStyle(fontSize: 12),
+        unselectedLabelStyle: TextStyle(fontSize: 12, fontFamily: 'Rubik'),
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: surface,
@@ -225,13 +264,14 @@ class AppTheme {
             fontSize: 12,
             fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
             color: selected ? primary : textSecondary,
+            fontFamily: 'Rubik',
           );
         }),
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
         backgroundColor: textPrimary,
-        contentTextStyle: const TextStyle(color: Colors.white, fontSize: 14),
+        contentTextStyle: GoogleFonts.nunitoSans(color: Colors.white, fontSize: 14),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(radiusSm),
         ),
@@ -242,12 +282,12 @@ class AppTheme {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(radiusLg),
         ),
-        titleTextStyle: const TextStyle(
+        titleTextStyle: GoogleFonts.rubik(
           fontSize: 18,
           fontWeight: FontWeight.w700,
           color: textPrimary,
         ),
-        contentTextStyle: const TextStyle(
+        contentTextStyle: GoogleFonts.nunitoSans(
           fontSize: 14,
           color: textSecondary,
           height: 1.5,

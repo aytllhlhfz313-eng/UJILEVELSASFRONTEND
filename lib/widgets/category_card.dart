@@ -228,6 +228,7 @@ class _CategoryCardState extends State<CategoryCard> {
         color: AppTheme.surface,
         borderRadius: BorderRadius.circular(AppTheme.radius),
         border: Border.all(color: AppTheme.border),
+        boxShadow: const [AppTheme.shadowSm],
       ),
       clipBehavior: Clip.antiAlias,
       child: ListTile(
