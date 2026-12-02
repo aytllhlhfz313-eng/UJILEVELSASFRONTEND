@@ -26,27 +26,8 @@ class _ProductCardState extends State<ProductCard> {
 
   Future<void> _chooseImageSource() async {
     if (_imageActionLoading) return;
-    final source = await showModalBottomSheet<ImageSource>(
-      context: context,
-      builder: (ctx) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ListTile(
-              leading: const Icon(Icons.photo_library_outlined),
-              title: const Text('Galeri'),
-              onTap: () => Navigator.pop(ctx, ImageSource.gallery),
-            ),
-            ListTile(
-              leading: const Icon(Icons.camera_alt_outlined),
-              title: const Text('Kamera'),
-              onTap: () => Navigator.pop(ctx, ImageSource.camera),
-            ),
-          ],
-        ),
-      ),
-    );
-    if (source != null && mounted) await _pickImage(source);
+    // Hanya galeri: pilihan kamera dihapus sesuai permintaan.
+    await _pickImage(ImageSource.gallery);
   }
 
   Future<void> _pickImage(ImageSource source) async {
